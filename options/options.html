@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Options</title>
+  <link rel="stylesheet" href="options.css">
+  <script>document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("optionsUiPreferences")||"{}").theme||"auto"</script>
+  <style>[hidden]{display:none!important}</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><h1>Options</h1></div>
+    <div class="header-actions">
+      <label class="theme-control">
+        <span>Theme</span>
+        <select id="theme">
+          <option value="auto">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <button id="save" class="primary">Save</button>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <a href="#general">General</a>
+      <a href="#advanced">Advanced</a>
+    </aside>
+    <div class="content">
+      <div id="status" role="status" hidden></div>
+
+      <section id="general">
+        <h2>General</h2>
+        <div class="settings-grid">
+          <label class="switch"><input id="enabled" type="checkbox"><span>Enabled</span></label>
+          <label class="switch"><input id="secondary" type="checkbox"><span>Secondary option</span></label>
+        </div>
+      </section>
+
+      <section id="advanced">
+        <h2>Advanced</h2>
+        <div class="settings-grid">
+          <label>Label <input id="label" type="text" placeholder="e.g. Hello"></label>
+          <label>Amount <input id="amount" type="number" min="0" max="100"></label>
+        </div>
+        <p class="hint">Saved with chrome.storage.local; falls back to localStorage outside an extension.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>
